@@ -1,0 +1,34 @@
+import java.util.*;
+
+public class Zad26 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read N
+        int N = sc.nextInt();
+
+        // Read the sequence of numbers
+        long maxElement = Long.MIN_VALUE;
+        for (int i = 0; i < N; i++) {
+            long num = sc.nextLong();
+            if (num > maxElement) {
+                maxElement = num;
+            }
+        }
+
+        // Step 1: Increase maxElement by 1 => maxA
+        long maxA = maxElement + 1;
+
+        // Step 2: Rearrange digits of maxA to form maxDigit
+        String digits = String.valueOf(maxA);
+        char[] arr = digits.toCharArray();
+        Arrays.sort(arr); // ascending order
+        StringBuilder sb = new StringBuilder(new String(arr));
+        long maxDigit = Long.parseLong(sb.reverse().toString());
+
+        // Step 3: Print results
+        System.out.println("Max Element = " + maxA);
+        System.out.println("Max Digit = " + maxDigit);
+        System.out.println("next Max Digit = " + (maxDigit + 1));
+    }
+}
